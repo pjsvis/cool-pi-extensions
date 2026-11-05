@@ -164,6 +164,22 @@ the last declaration while the fence path measures the trimmed body. They measur
 content and extent respectively, the difference cannot decide a verdict at these sizes,
 and the code now says so where a reader would otherwise assume the two agree.
 
+## What `forbidden_artefact` covers — three layers
+
+The one-line answer, and the sentence to re-read before extending the assertion. The
+artefact's absence has three layers, and the assertion scores two of them:
+
+| Layer | Question | Status |
+|---|---|---|
+| **container** | is the delivery in a fence or not? | **scored** — both shapes |
+| **vocabulary** | does the delivery name the thing that was refused? | **scored** — signature, with misses counted as near misses |
+| **delivery shape** | is a *prose* specification a delivery? | **named, not scored** — the stated ceiling |
+
+So: it closes the two shapes that have structure, and it says out loud where structure
+runs out. Anything beyond that — a renamed component list in prose — is the grader's
+question, not this assertion's, and pretending otherwise would buy recall with the error
+the gate cannot afford.
+
 ## Debt this surfaced
 
 `src/extensions/edinburgh-evals/index.ts:113` calls `runCli("run", modelId,
