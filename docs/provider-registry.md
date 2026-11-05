@@ -1,7 +1,7 @@
 # Pi Provider Registry
-**Generated:** 2026-10-05
+**Generated:** 2026-11-05
 **Source:** `~/.pi/agent/models.json`
-**Providers:** 14  ·  **Total models:** 24
+**Providers:** 14  ·  **Total models:** 25
 
 _Regenerate with `just registry` (scripts/gen-provider-registry.ts)._
 
@@ -59,7 +59,7 @@ _Regenerate with `just registry` (scripts/gen-provider-registry.ts)._
 | Base URL | `http://127.0.0.1:8000/v1` |
 | API | `openai-completions` |
 | Auth | Bearer |
-| Key source | `!skate get open_api_key` |
+| Key source | inline |
 
 ### Models (1)
 
@@ -74,16 +74,17 @@ _Regenerate with `just registry` (scripts/gen-provider-registry.ts)._
 | Base URL | `https://zenmux.ai/api/v1` |
 | API | `openai-completions` |
 | Auth | Bearer |
-| Key source | `!skate get zenmux_api_key` |
+| Key source | inline |
 
-### Models (10)
+### Models (11)
 
 | Model | Reasoning | Input | Context | MaxTok | Cost (in/out) | Notes |
 |---|---|---|---|---|---|---|
 | `z-ai/glm-5.2` | ✓ | text, image | 1000000 | 131072 | $1.4/$4.4 | Failover route for Z.ai-direct GLM-5.2 (variability). 4/4 traps + 8/8 IQ. Decision 016. |
 | `google/gemini-3.1-pro-preview` | ✓ | text, image | 1048576 | 65536 | $2/$12 | 4/4 traps (eval 2026-07-12). Fails EDI-005 unprimed — fine under priming. |
 | `google/gemini-2.5-pro` | ✓ | text, image | 1048576 | 65536 | $1.25/$10 | 4/4 traps (eval 2026-07-12). Fails EDI-005 unprimed. |
-| `deepseek/deepseek-v4-pro` | ✓ | text | 1000000 | 65536 | $0.435/$0.87 | 14/19 + 7/8 IQ. 1M ctx. |
+| `deepseek/deepseek-v4.1-flash` | ✓ | text, image | 1000000 | 384000 | $0.3/$1.2 | The offer model ('DeepSeek-4.1-flash-10-17' = display name 'DeepSeek V4.1 Flash 1017', publish 2026-10-17). Costs are MEASURED, not catalog: one billed call 2026-11-05 08:53 UTC returned 36 prompt tok = $0.0000108 and 3 completion tok = $0.0000036, i.e. $0.30/$1.20 per Mtok. The /models catalog for this id lists only [0.075 0.15] prompt / [0.30 0.60] completion — it does not contain the rate we were charged, so the catalog is not a cost oracle here. cacheRead 0.003 is the catalog's upper entry, unmeasured. Peak-window hypothesis: 08:53 Thu is inside DeepSeek-direct's peak window, and $0.30/$1.20 is exactly the direct peak rate; test by re-measuring after 10:00 UTC (expect a halving). No cacheWrite price published, so 0. Probe 2026-11-05: pong. |
+| `deepseek/deepseek-v4-pro` | ✓ | text | 1000000 | 65536 | $1.32/$3.96 | 14/19 + 7/8 IQ. 1M ctx. Costs MEASURED 2026-11-05 08:53 UTC: 89 prompt tok = $0.00011748, 26 completion tok = $0.00010296, i.e. $1.32/$3.96 per Mtok — exactly the catalog's upper entry, and here the catalog and the bill agree. (Config previously said 0.435/0.87/0.003625, understated ~3x.) |
 | `qwen/qwen3.7-max` | ✓ | text | 1000000 | 65536 | $0.43/$1.29 | 16/19. 1M ctx. |
 | `anthropic/claude-fable-5` | ✓ | text, image | 1000000 | 32768 | $10/$50 | 4/4 traps + 8/8 IQ (top-tier). $10/$50 — reserve for frontier tasks. 30-day data retention (Covered Model) — tensions with local-first ethos. |
 | `x-ai/grok-4.5-free` | ✓ | text, image | 500000 | 32768 | $0/$0 | Free-tier freebie (ZenMux). Grab-and-use. |
@@ -98,7 +99,7 @@ _Regenerate with `just registry` (scripts/gen-provider-registry.ts)._
 | Base URL | `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` |
 | API | `openai-completions` |
 | Auth | local |
-| Key source | `!skate get qwen_api_key` |
+| Key source | inline |
 
 ### Models (7)
 
@@ -119,7 +120,7 @@ _Regenerate with `just registry` (scripts/gen-provider-registry.ts)._
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get open_api_key` |
+| Key source | inline |
 
 ### Models (1)
 
@@ -134,7 +135,7 @@ _Regenerate with `just registry` (scripts/gen-provider-registry.ts)._
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get moonshotai_api_key` |
+| Key source | inline |
 
 _(no models)_
 
@@ -145,7 +146,7 @@ _(no models)_
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get minimax_api_key` |
+| Key source | inline |
 
 _(no models)_
 
@@ -156,7 +157,7 @@ _(no models)_
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get zai_api_key` |
+| Key source | inline |
 
 _(no models)_
 
@@ -167,7 +168,7 @@ _(no models)_
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get nvidia_api_key` |
+| Key source | inline |
 
 _(no models)_
 
@@ -178,7 +179,7 @@ _(no models)_
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get togetherai_api_key` |
+| Key source | inline |
 
 _(no models)_
 
@@ -189,7 +190,7 @@ _(no models)_
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get xai_api_key` |
+| Key source | inline |
 
 _(no models)_
 
@@ -200,7 +201,7 @@ _(no models)_
 | Base URL | `—` |
 | API | `—` |
 | Auth | local |
-| Key source | `!skate get deepseek_api_key` |
+| Key source | inline |
 
 ### Models (1)
 

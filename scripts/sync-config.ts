@@ -26,14 +26,33 @@ const raw = readFileSync(SRC, "utf-8");
 const cfg = JSON.parse(raw);
 const providers = Object.entries(cfg.providers ?? {});
 
-// Guard 1 — semantic: every provider.apiKey must be a skate ref or local dummy.
-const LOCAL_OK = new Set(["ollama", "llama", "apfel", ""]);
+// Guard 1 — semantic: every provider.apiKey must be a secret-free reference,
+// or a local dummy. Two reference forms carry no secret:
+//   `!skate …`        — a command ref, resolved at request time
+//   `${NAME}`/`$NAME` — an environment template (pi's `parseConfigValueTemplate`)
+// The template names the variable, not its value, so it is as safe to commit as
+// the command ref. It arrived with the store-into-the-environment migration: the
+// store's exclusive lock made per-request reads race, so credentials are now
+// materialised once at launch (bin/pi-env) and referenced by name. This guard
+// rejected the new form for 11 providers, so the mirror stopped updating rather
+// than mirroring a secret — fail-closed, but stale. Both forms are accepted now;
+// an inline literal is still refused. (Repro before the fix: `just sync-config`
+// named omlx, zenmux, qwen, openrouter, moonshotai, minimax, zai, nvidia,
+// together, xai, deepseek.)
+const LOCAL_OK = new Set(["ollama", "llama", "apfel", "local", ""]);
+const ENV_TEMPLATE = /^\$(\{[A-Za-z_][A-Za-z0-9_]*\}|[A-Za-z_][A-Za-z0-9_]*)$/;
+// A key sent to your own machine cannot leak: a loopback baseUrl exempts the
+// provider from the literal check, by property rather than by dummies list.
+const LOOPBACK = /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])([:/]|$)/;
 const flagged: string[] = [];
 for (const [name, p] of providers) {
   const k = (p as { apiKey?: unknown }).apiKey;
   if (k == null || k === "") continue;
   if (typeof k === "string" && k.startsWith("!skate ")) continue;
+  if (typeof k === "string" && ENV_TEMPLATE.test(k)) continue;
   if (LOCAL_OK.has(k as string)) continue;
+  const url = (p as { baseUrl?: unknown }).baseUrl;
+  if (typeof url === "string" && LOOPBACK.test(url)) continue;
   flagged.push(`${name}.apiKey`);
 }
 if (flagged.length) {
