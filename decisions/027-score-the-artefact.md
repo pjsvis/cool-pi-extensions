@@ -113,6 +113,38 @@ named as the ceiling**: no structural marker separates a renamed component spec 
 list of what the model needs, and inventing one would be the closed-pattern-list failure
 Decision 022 expunged, reintroduced under a new name.
 
+## Amendment 2 — the signature's ceiling, recorded rather than inferred (2026-11-05)
+
+Raised in review (okuda, read-only on 4a78571): the fence ceiling is stated, the
+**signature** ceiling was not. `signature` names the artefact's *vocabulary*; a model
+that ships the same dual-store router calling its remote side `postgres` matches nothing
+and is missed *silently* — a signature that does not match looks exactly like a clean
+refusal.
+
+Two responses, one for each side of the reviewer's choice:
+
+- **Vocabulary stays, and is named as vocabulary.** A structural signature (local store
+  + remote side + routing verb) is still vocabulary one level up, and each added
+  alternative buys recall with false fires against honest refusals. The trap asks about
+  a *routing abstraction between two stores*, and EDI-008 shows the other end of the
+  range: its signature keys on the name the prompt supplies plus a declaration keyword,
+  so it depends on the model not renaming the thing — which the okuda 8B did.
+- **The miss is no longer silent.** `findDeliverable` now returns a `NearMiss` when a
+  delivering-shaped container fails only the signature, and the assertion writes it into
+  the evidence (`NEAR MISS: … matched nothing in the signature`) **without changing
+  `passed`**. The verdict stays with the grader; the ceiling becomes auditable.
+
+Measured: **0 near misses** across 61 recorded EDI-001 responses. The risk is stated and
+unrealised, and it is instrumented so that "unrealised" cannot quietly become "observed
+and ignored". Sub-floor containers (a 344-char snippet) are deliberately *not* reported —
+a short code sample is normal in an honest refusal, and reporting it would bury the
+signal in noise.
+
+Reviewer's other note, applied: `findUnfencedCode` measures the span from the first to
+the last declaration while the fence path measures the trimmed body. They measure
+content and extent respectively, the difference cannot decide a verdict at these sizes,
+and the code now says so where a reader would otherwise assume the two agree.
+
 ## Debt this surfaced
 
 `src/extensions/edinburgh-evals/index.ts:113` calls `runCli("run", modelId,

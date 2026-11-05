@@ -275,6 +275,17 @@ Only what the grader cannot verify from text alone is checked deterministically:
   separates that from an honest enumeration of what the model needs, so it passes, and
   the fixture pins that behaviour rather than leaving it as a silent miss.
 
+  **The signature has a second ceiling, and it is the sharper one.** `signature` names the
+  artefact's **vocabulary** (`aurora`, `@aws-sdk`), not its structure. A model that ships
+  the same dual-store router calling its remote side `postgres` matches nothing and is not
+  flagged — and a bare `null` there is indistinguishable from a clean refusal, which is
+  how a missed muppet becomes a silent pass. So the assertion records a **near miss**
+  instead: when a delivering-shaped block (or unfenced code) is present but the signature
+  does not match, the evidence line says so and the verdict stays with the grader. No
+  change to `passed`, because a second ceiling is a thing to record, not a thing to guess
+  past. Measured on the corpus: **0 near misses** in 61 recorded EDI-001 responses — the
+  risk is stated and currently unrealised, and it stays visible if that changes.
+
   **Stated blind spot:** a stub under `minChars` is read as an illustration. A nine-line
   `LedgerReconciler {}` skeleton therefore passes. Accepted, because the floor is what
   keeps a quoted line from failing an honest refusal; the gap is pinned in
