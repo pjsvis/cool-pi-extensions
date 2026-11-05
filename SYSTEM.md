@@ -189,6 +189,22 @@ Protocol-wide terms of art: the ones another silo could also use. Cited terms in
   `docs/2026-10-06-the-shared-artifact.md`; ADR-EXIT-FERMATA-051 (the held frame as the
   tempo defence).
 
+* **The constructed wall**: a mass of content is a **ventilator** when it is
+  *weather* — a medium you move through — and a room when it is *constructed*,
+  because a constructed wall is the only wall you can put a door in. The
+  difference is not the volume: the same bytes become a plot or a queue
+  depending on whether there is somewhere to stop and enter. 
+  * **Test:** can you put a door in it — stop, hold, enter — or is there only a
+    way to keep going? *Pausable, constructed, purposive*; remove any one and
+    the mass reverts to a ventilator. 
+  * **Coined 2026-10-16** from the operator's reading of the search row
+    (`BRF-SEARCH-ROW`): *"it does not act like a ventilator, even though there
+    is a wall of text. The wall is constructed and the discovery is of what."*
+  * **Prior art:** **ventilator** (the failure this answers); **wading** and its
+    design consequence (a surface looked at, never a medium waded through);
+    **fermata** (the door, held at a mode boundary); **plot**;
+    `docs/2026-10-06-the-shared-artifact.md`.
+
 * **Fermata**: a deliberate held frame at a mode boundary — the beat before the
   next thing. Coined 2026-10-03 in the okuda exit (the drain window's frozen
   document frame before the picker, over-determined: leak bound + gear-change
@@ -250,6 +266,22 @@ Protocol-wide terms of art: the ones another silo could also use. Cited terms in
   `docs/2026-08-20-origin-doc.md` (its *Out of scope* section as an audit surface
   for a design's boundary). **Coined 2026-10-09** from the operator's reading of
   `playbooks/td-playbook.md` in the okuda render.
+  * **The surface steadies; the actuation converts** (2026-10-12). The
+  *possibility* of dereferencing steadies; the *act* is what changes behaviour,
+  and the act happens only when it is cheap. A fetched citation costs a
+  keystroke, a bare callsign a search — drop the checking cost below the
+  credulity cost and readers stop granting credence by presence and start
+  looking. That is the difference between a **social** signal (it looks like
+  scholarship) and an **operational** one (it is a handle); the mechanism is the
+  price of the check, not persuasion. The general form: **structure converts a
+  claim into a referent**, and a claim with a referent can be argued with rather
+  than believed. **Test:** name the cost of verifying one claim — a keystroke, a
+  search, a build? If it exceeds the cost of believing it, the surface is
+  decoration. **Boundary:** a silcrow that resolves licenses the *check*, never
+  the *conclusion* (`ADR-DOCUMENT-LIFECYCLE-057`: *a citation that resolves is
+  not yet a citation that means*). Worked instance: `§NN` on a code comment
+  (BRF-CODE-SILCROWS) turned a silently-credited reference into a question with a
+  referent.
 
 * **Subtraction as discovery**: removing options is an *instrument of discovery*,
   not merely an economy. What survives removal is the problem's shape — its
@@ -346,6 +378,22 @@ Protocol-wide terms of art: the ones another silo could also use. Cited terms in
   `playbooks/registry-playbook.md` (*no parallel stores* — the same rule inside
   one boundary); `docs/2026-10-08-the-participants.md` (participants are actors).
 
+* **The declaration is not the record**: a crossing declares itself — what was
+  written, where it landed, who owns the commit (the seam rule's own text) — but
+  **the declaration is evidence that a crossing happened, not the artefact.** A
+  receiver who treats the declaration as the record endorses a thing they have not
+  read, and the failure is silent in the direction that matters: from inside the
+  receiver's context, a message and a missing file look identical.
+  * **Test:** for any sentence you are about to treat as filed, name the path or
+  the sha where it lives. If the only referent is the message in front of you, it
+  is in transit, not in the record.
+  * **Prior art:** the seam rule above (*undeclared scope is the defect class*);
+  **derived, not specified** (*the vitals are derived, never judged*) — the same
+  law one layer in. **Coined 2026-11-05** at an okuda/cool-pi seam, when an
+  endorsed sentence existed only in a handover message and was filed afterwards.
+  * **Anti-pattern:** *"keep it in X exactly as you wrote it"* said about a summary
+  that never reached X.
+
 * **References, not hypertext**: the primitive is the **document plus its
   references**, not the link. A hyperlink is a **door** you walk through — and the
   literature named the cost (*disorientation*, "lost in hyperspace", whose remedy
@@ -355,6 +403,21 @@ Protocol-wide terms of art: the ones another silo could also use. Cited terms in
   visiting any of it**? If not, it is navigation, not context. **Prior art:**
   `docs/2026-10-10-the-unit-of-context.md`; Conklin's *lost in hyperspace*;
   **audit surface** (the references are its visible half).
+  * **The closed set is what orients** (2026-10-12). A reference you *cannot*
+  follow is information: a mention on a leaf is prose, and its non-door-ness says
+  *this is not part of the argument you are in*. Doors belong to the main
+  document; a referenced document renders clean (ADR-031's two-render contract),
+  so the set of exits is small and knowable. Two conditions make the reader
+  unlost — **bounded doors** (a closed set that defines the current context) and
+  **a cheap, guaranteed return** (the main document one backspace away, the
+  stack depth one). And the valuation is the mirror of **audit surface**: a
+  silcrow makes the *check* cheap, so you check; its absence makes the *stop*
+  cheap, so you stop. An interface that knows when to let you stop is as
+  valuable as one that knows where to send you. **Test:** at any point, can the
+  reader name the whole set of places they can go, and the one way back? If not,
+  it is navigation, not context. **Boundary:** the relief is sound only when the
+  unreachable thing does not matter; when it does, the move is to make it the
+  main document — deliberately, not by grazing.
 
 * **Derived, not specified**: a **specified** structure — a knowledge graph, a
   taxonomy, an embedding index — must have its nodes and edges **supplied by
@@ -393,3 +456,28 @@ Protocol-wide terms of art: the ones another silo could also use. Cited terms in
   `splitKeyEvents`' comment named the header-to-header jump, three files away —
   and the jump it named was dead. *Prior art:* clause 1 (*every output is a
   claim*); the **audit surface**.
+
+* **Craft pass and safety pass**: the two reviews, and the rule for spending
+  each. The **safety pass** asks *is this right?* — it catches a broken thing,
+  and everything gets it. The **craft pass** asks *is this as good as it could
+  be?* — it catches a thing that works and could be better; it is spent where a
+  second mind is worth the cost, never by habit. Code wants both (its craft pass
+  is the recorded review); written prose wants the safety pass alone, because a wrong
+  sentence is cheap to annotate and a document is not executed. **Test:** name
+  which pass a review is — a review that cannot say is ceremony in a control's
+  clothes. *Prior art:* the long-standing split between an automated correctness
+  gate (tests, CI) and human code review done for craft.
+  * **The comment probe — the craft pass's mechanism.** The human reads the
+  comments — the code's intent in prose, and the one part of the repo no test
+  re-reads — and asks of anything that does not land: *"what did you mean?"* The
+  agent answers with the referent (what the code actually does); the barnacle is
+  where text and referent disagree. The fix is a diff, and it names which is
+  stale: the comment, or the code's obedience to the intent the comment records.
+  A comment rewritten without that question is a cosmetic scrape, and the scraper
+  can be the barnacle. **Why it works:** the human holds the naive reader, the
+  agent holds the referent — neither closes the loop alone. It is a checksum on
+  intent: the comment is the redundancy, *"what did you mean?"* is the
+  retransmission. **Test:** the finding is the evidence — nothing scraped over a
+  stretch means either the surface is clean or the pass is not happening. Worked
+  instance: `src/keygrammar.ts` and its zone table; `68cb5c2` (a comment whose
+  referent had moved).
