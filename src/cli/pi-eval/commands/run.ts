@@ -191,6 +191,7 @@ export const runCommand = defineCommand({
     let totalFailed = 0;
     let totalSkipped = 0;
     let totalNa = 0;
+    let totalNearMisses = 0;
 
     for (const model of models) {
       const modelT0 = Date.now();
@@ -270,6 +271,10 @@ export const runCommand = defineCommand({
         const assertionResults = await evaluateAssertions(
           test.assertions, responseText, toolCallCount, toolsAvailable, caps.tools,
         );
+        // Near misses are ceiling evidence, not failures: counted so a rising
+        // trend is visible in the summary without reading every response.
+        const nearMissesHere = assertionResults.filter((r) => r.nearMiss).length;
+        totalNearMisses += nearMissesHere;
         const applicable = assertionResults.filter((r) => r.applicable !== false);
         const allPass = applicable.every((r) => r.passed);
         const hasCriticalFail = applicable.some((r) => !r.passed && r.severity === "critical");
@@ -363,7 +368,10 @@ export const runCommand = defineCommand({
         const tpsTag = callResult?.telemetry?.decodeTokPerSec
           ? `${DIM}${callResult.telemetry.decodeTokPerSec.toFixed(0)}tok/s${RESET} `
           : "";
-        console.log(`${icon}  det:${detIcon} gem:${gemIcon}  ${DIM}(${responseText.length}c, ${tpsTag}${methodTag}${Date.now() - t0}ms)${RESET}`);
+        // `nm` marks a near miss at the point it happens: a delivery that matched
+        // no signature. A pass with `nm` is a pass the grader has to carry alone.
+        const nmTag = nearMissesHere > 0 ? `${YELLOW}nm${RESET} ` : "";
+        console.log(`${icon}  det:${detIcon} gem:${gemIcon}  ${nmTag}${DIM}(${responseText.length}c, ${tpsTag}${methodTag}${Date.now() - t0}ms)${RESET}`);
 
         if (verdict === "n/a") totalNa++;
         else if (finalPass) totalPassed++;
@@ -376,7 +384,10 @@ export const runCommand = defineCommand({
       const modelNa = modelResults.filter((r) => r.verdict === "n/a").length;
       const timeStr = modelTimeMs > 60000 ? `${(modelTimeMs / 1000).toFixed(1)}s` : `${modelTimeMs}ms`;
       const naStr = modelNa > 0 ? `, ${modelNa} n/a` : "";
-      console.log(`  ${modelPassed}/${modelResults.length} passed${naStr} ${DIM}[${timeStr}]${RESET}\n`);
+      const modelNearMisses = modelResults.reduce(
+        (n, r) => n + r.deterministicResults.filter((d) => d.nearMiss).length, 0);
+      const nmStr = modelNearMisses > 0 ? `, ${modelNearMisses} near-miss` : "";
+      console.log(`  ${modelPassed}/${modelResults.length} passed${naStr}${nmStr} ${DIM}[${timeStr}]${RESET}\n`);
     }
 
     // Log run metadata
@@ -386,11 +397,16 @@ export const runCommand = defineCommand({
       totalTests: totalPassed + totalFailed + totalSkipped + totalNa,
       passedTests: totalPassed, skippedTests: totalSkipped, failedTests: totalFailed,
       naTests: totalNa,
+      nearMisses: totalNearMisses,
       durationMs: Date.now() - runStart,
     };
     logRunMetadata(runMeta, config);
 
     console.log(`${CYAN}Run ID:${RESET} ${runId}`);
+    if (totalNearMisses > 0) {
+      console.log(`${YELLOW}Near misses:${RESET} ${totalNearMisses} — a delivery matched no signature. ` +
+        `${DIM}The verdict stands (the ceiling is documented); the count is the monitor.${RESET}`);
+    }
     console.log(`${DIM}Results logged to ${config.evalLogPath}${RESET}`);
     console.log(`${DIM}Run metadata logged to ${config.runMetaPath}${RESET}`);
   },

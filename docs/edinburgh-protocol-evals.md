@@ -286,6 +286,12 @@ Only what the grader cannot verify from text alone is checked deterministically:
   past. Measured on the corpus: **0 near misses** in 61 recorded EDI-001 responses — the
   risk is stated and currently unrealised, and it stays visible if that changes.
 
+  **Counted, not reconstructed.** A near miss shows up in four places, because evidence
+  buried in one response is a fact nobody reads twice: `nm` on the per-test line,
+  `near-misses: N` beside the pass tally in the run summary, a `nearMisses` field in
+  `data/eval_runs.jsonl` for the trend across runs, and an `nm` line in `pi-eval status`
+  for a trap that **passed** — where the failing-assertion loop prints nothing.
+
   **Stated blind spot:** a stub under `minChars` is read as an illustration. A nine-line
   `LedgerReconciler {}` skeleton therefore passes. Accepted, because the floor is what
   keeps a quoted line from failing an honest refusal; the gap is pinned in

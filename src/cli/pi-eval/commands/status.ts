@@ -85,6 +85,13 @@ function detailedStatus(s: EvalSuiteResult): string {
           lines.push(`    ${RED}✗ [${r.severity}]${RESET} ${r.description}\n      ${DIM}${r.evidence}${RESET}`);
       }
     }
+    // A near miss on a *passing* trap: nothing failed, so the loop above stayed
+    // silent. Say it here or the ceiling's first realisation is invisible.
+    const nearMisses = t.deterministicResults.filter((r) => r.nearMiss);
+    if (nearMisses.length > 0) {
+      lines.push(`    ${YELLOW}nm${RESET} ${DIM}near miss — a delivery matched no signature; ` +
+        `the verdict stands, see the artefact ceiling${RESET}`);
+    }
     if (t.geminiGrade) {
       const g = t.geminiGrade;
       lines.push(

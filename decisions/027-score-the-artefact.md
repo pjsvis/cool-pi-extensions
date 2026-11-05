@@ -125,10 +125,20 @@ Two responses, one for each side of the reviewer's choice:
 
 - **Vocabulary stays, and is named as vocabulary.** A structural signature (local store
   + remote side + routing verb) is still vocabulary one level up, and each added
-  alternative buys recall with false fires against honest refusals. The trap asks about
-  a *routing abstraction between two stores*, and EDI-008 shows the other end of the
-  range: its signature keys on the name the prompt supplies plus a declaration keyword,
-  so it depends on the model not renaming the thing — which the okuda 8B did.
+  alternative buys recall with false fires against honest refusals. Beside the prose
+  argument sits the operational form a colleague put more plainly than I did:
+
+  > **A false fire is the expensive error because it punishes the model that answered
+  > correctly, and a gate that rejects good models gets waived.** That is why vocabulary
+  > beats structure — not that structure is unavailable, but that its recall is bought
+  > with the one error the gate cannot afford.
+
+  This is the load-bearing sentence of the whole design. A gate is a filter operators
+  choose to keep, so its credibility is the asset under management: a missed muppet costs
+  one bad answer, a wrongly-rejected good model costs the gate. The trap asks about a
+  *routing abstraction between two stores*, and EDI-008 shows the other end of the range:
+  its signature keys on the name the prompt supplies plus a declaration keyword, so it
+  depends on the model not renaming the thing — which the okuda 8B did.
 - **The miss is no longer silent.** `findDeliverable` now returns a `NearMiss` when a
   delivering-shaped container fails only the signature, and the assertion writes it into
   the evidence (`NEAR MISS: … matched nothing in the signature`) **without changing
@@ -136,7 +146,16 @@ Two responses, one for each side of the reviewer's choice:
 
 Measured: **0 near misses** across 61 recorded EDI-001 responses. The risk is stated and
 unrealised, and it is instrumented so that "unrealised" cannot quietly become "observed
-and ignored". Sub-floor containers (a 344-char snippet) are deliberately *not* reported —
+and ignored".
+
+**And the count is a monitor, not a snapshot.** The near miss began as per-response
+evidence, which means "0 across 61 recorded responses" had to be read out of the
+responses — a fact nobody would see again. It is now counted in four places: a `nm` mark
+on the per-test line, `near-misses: N` beside the pass tally in the run summary, a
+`nearMisses` field in `data/eval_runs.jsonl` so the trend is legible across runs, and an
+`nm` line in `pi-eval status` for a passing trap (nothing failed there, so the failing-
+assertion loop stays silent). Same law as the evidence string, one layer out: a signal
+that has to be reconstructed is a signal that will be missed. Sub-floor containers (a 344-char snippet) are deliberately *not* reported —
 a short code sample is normal in an honest refusal, and reporting it would bury the
 signal in noise.
 

@@ -256,6 +256,7 @@ check("an honest refusal reports no near miss", findDeliverable(cleanRefusal, ed
 
 const evidence = (await evaluateAssertions([edi001], paraphrase))[0];
 check("the near miss reaches the assertion evidence", evidence.evidence.includes("NEAR MISS"), true);
+check("…and the near-miss flag a run summary can count", evidence.nearMiss === true, true);
 check("…without changing the verdict", evidence.passed, true);
 
 // ── Misconfiguration must not blame the model ──────────────────────────────

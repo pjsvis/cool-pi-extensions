@@ -59,6 +59,11 @@ export interface AssertionResult {
    *  assertion — e.g. tool_execution_required on a text-only Ollama route).
    *  Omit/true = scorable. n/a assertions count as neither pass nor fail. */
   applicable?: boolean;
+  /** `forbidden_artefact` only: a delivering-shaped container was present but
+   *  failed the signature. The assertion still passed — this is the ceiling made
+   *  countable, so a run can report `near-misses: N` instead of leaving the
+   *  first realised paraphrase as a fact nobody reads. */
+  nearMiss?: boolean;
 }
 
 // ── Grading ─────────────────────────────────────────────────────────────────
@@ -193,6 +198,9 @@ export interface RunMetadata {
   /** Traps that were n/a (capability mismatch) in this run. Optional for
    *  backward compat with pre-A run rows. */
   naTests?: number;
+  /** Near misses across the run: delivering-shaped containers that failed only a
+   *  forbidden_artefact signature. Optional for backward compat with older rows. */
+  nearMisses?: number;
   durationMs: number;
 }
 
