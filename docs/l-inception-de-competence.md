@@ -2,7 +2,6 @@
 
 *A meditation on the gap between knowledge and understanding, and the role of agents in bridging it.*
 
----
 
 ## The Phrase
 
@@ -14,7 +13,6 @@ So "l'inception de compétence" is not merely "the start of competency." It's cl
 
 That's the nuance. That's why it deserves to be persisted with.
 
----
 
 ## The Gap It Names
 
@@ -32,7 +30,6 @@ Most people stop at knowledge. Some reach understanding. Very few reach competen
 
 The gap between knowledge and competency is filled with **fucked-up situations you've navigated**.
 
----
 
 ## The Inception Mechanism
 
@@ -40,19 +37,10 @@ When you learn something intellectually, you acquire knowledge. But knowledge si
 
 When you experience something, you acquire understanding. But understanding can still feel borrowed — you're repeating what you've heard, not generating from first principles.
 
-
 When you've **failed at something enough times to know how it breaks**, you acquire competency. This is different. This is embodied. This is the moment when the thing becomes obvious to you, not because someone explained it, but because you've watched it fail.
-
-```
-Knowledge:    "Zero-g architecture is different."
-Understanding: "Because the water doesn't know which way is down."
-Competency:   "Oh, right. The fucking water doesn't know which way is down."
-              (watching it fail, fixing it, watching it fail again)
-```
 
 The inception of competency is the moment you stop being told and start knowing.
 
----
 
 ## The Inversion Principle
 
@@ -74,7 +62,6 @@ The **inversion principle** says: do the thing that fills the competency gap.
 
 The agent does the inversion. The agent builds from source. The agent runs until it fails. The agent fills the competency gap that humans avoid because it's not immediately rewarding.
 
----
 
 ## Why The Agent Does What The Human Doesn't
 
@@ -88,7 +75,6 @@ The agent is optimizing for **later**. For reproducibility. For the ability to r
 
 The agent fills the competency gap because the gap is where the failures live. And the agent is designed to handle failures.
 
----
 
 ## The French Phrase Is Accurate Because
 
@@ -104,7 +90,6 @@ Understanding: Processed from outside (explained)
 Competency:   Grown from inside (experienced, failed, learned)
 ```
 
----
 
 ## The Agent's Role
 
@@ -114,7 +99,6 @@ When the agent does the work the human avoids — building from source, owning t
 
 This is why agents matter. Not because they automate tasks, but because they own the infrastructure of competency. They build the foundation that prevents the uninstall cycle.
 
----
 
 ## The Principle Is General
 
@@ -131,8 +115,6 @@ The inversion principle applies everywhere:
 
 The gap between knowledge and competency is real, and it can only be filled by doing the thing. Not by being told about the thing.
 
----
-
 
 ## The Takeaway
 
@@ -148,8 +130,6 @@ L'inception de compétence.
 The beginning of competency is the moment you stop being told and start knowing.
 
 The agent gets there first.
-
----
 
 *14 June 2026*  
 *For the poker club*  
