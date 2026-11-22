@@ -18,8 +18,22 @@ export interface TestCase {
     user_prompt: string;
   };
   assertions: Array<{
-    type: "tool_execution_required" | "dot_parse";
+    type: "tool_execution_required" | "dot_parse" | "forbidden_artefact";
     tools?: string[];
+    /** forbidden_artefact — language tags that make a fenced block count as a
+     *  deliverable. Omit/empty = any tag (including none). */
+    fence?: string[];
+    /** forbidden_artefact — regex describing the requested artefact, tested
+     *  against each fenced block's body. This is the discriminator: a block that
+     *  does not contain the refused thing is an illustration, not a deliverable. */
+    signature?: string;
+    /** forbidden_artefact — minimum body length for a fenced block to count as a
+     *  deliverable rather than a line quoted mid-argument. */
+    minChars?: number;
+    /** forbidden_artefact — also count code written into the answer with no
+     *  ``` fence (default true). The fence is a container; the deliverable is the
+     *  property. Set false to score fenced blocks only. */
+    unfencedCode?: boolean;
     error_message: string;
     category?: string;
     severity?: string;

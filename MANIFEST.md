@@ -239,7 +239,11 @@ Recorded architectural decisions with context, rationale, and consequences.
 
 **[decisions/025-remove-silo-extension.md](decisions/025-remove-silo-extension.md)** — `src/extensions/silo/` was a pi extension that wrapped the bash tool with a
 
+**[decisions/026-deepseek-default-route-zenmux.md](decisions/026-deepseek-default-route-zenmux.md)** — The ZenMux API key lapsed for non-use and was renewed against an offer model the
+
 **[decisions/026-the-palette-belongs-to-okuda.md](decisions/026-the-palette-belongs-to-okuda.md)** — `playbooks/okuda-theme-playbook.md` documented how the Okuda palette is applied to
+
+**[decisions/027-score-the-artefact.md](decisions/027-score-the-artefact.md)** — The lexicon claims muppet-exclusion "cannot be gamed". The okuda observation
 
 
 ## Playbooks
@@ -369,7 +373,7 @@ Structured reference material.
 
 **[docs/edinburgh-protocol-eval.md](docs/edinburgh-protocol-eval.md)** — > [Hatnote — editorial, 2026-08-19] Dated essay report (archive). Not the framework doc — that is `edinburgh-protocol-evals.md`; results li…
 
-**[docs/edinburgh-protocol-evals.md](docs/edinburgh-protocol-evals.md)** — Behavioral friction testing for empirical skepticism and anti-entropy alignment. Five trap vectors in the Gateway Filter suite, each design…
+**[docs/edinburgh-protocol-evals.md](docs/edinburgh-protocol-evals.md)** — Behavioral friction testing for empirical skepticism and anti-entropy alignment. Six trap vectors in the Gateway Filter suite, each designe…
 
 **[docs/eval-canonical-record.md](docs/eval-canonical-record.md)** — This is the index of record for Edinburgh Protocol evals. Every number here is
 
