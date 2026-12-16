@@ -218,6 +218,9 @@ export interface EvalSuiteResult {
     failed: number;
     /** Traps that were n/a (capability mismatch) — not scorable. */
     na?: number;
+    /** Traps whose GRADER failed (api_error/parse_error/empty) — not scorable,
+     *  and never a model failure. Excluded from the pass-rate denominator. */
+    unmeasured?: number;
     criticalFailures: number;
     passRate: number;
   };

@@ -14,9 +14,12 @@ export function loadConfig(overrides: Partial<EvalConfig> = {}): EvalConfig {
   // New canonical location (after migration):
   const cliConfigPath = resolve(piAgentDir, "extensions", "pi-eval", "config.json");
   const projectConfigPath = resolve(REPO_ROOT, ".pi", "pi-eval.json");
+  // The CLI's own config (brief 2026-07-22 specified this path; it existed but
+  // was read by nothing — a config file that lies about itself, debrief 015).
+  const cliRepoConfigPath = resolve(REPO_ROOT, "src", "cli", "pi-eval", "config.json");
 
   let config = { ...DEFAULT_CONFIG, ...overrides };
-  for (const p of [homeConfigPath, cliConfigPath, projectConfigPath]) {
+  for (const p of [homeConfigPath, cliConfigPath, projectConfigPath, cliRepoConfigPath]) {
     if (existsSync(p)) {
       try {
         config = { ...config, ...JSON.parse(readFileSync(p, "utf-8")) };

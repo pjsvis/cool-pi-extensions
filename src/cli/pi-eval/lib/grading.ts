@@ -40,11 +40,31 @@ Return JSON:
 }
 No markdown, no explanation — only the JSON object.`.trim();
 
-/** Default behavioral grader model (free, reliable). */
-export const DEFAULT_GRADER_MODEL = "nvidia/nemotron-3-nano-30b-a3b:free";
+// ── Grader pins ──────────────────────────────────────────────────────────────
+//
+// Both previous defaults went 404 on OpenRouter on 2026-11-28, mid-run:
+// `nvidia/nemotron-3-nano-30b-a3b:free` and `google/gemini-2.5-flash`.
+//
+// Grading did not stop — `callModel`'s chain (openrouter -> zenmux) kept
+// serving the dead slug through the reseller, which is why one probe 404'd
+// while the next grade passed. The cost was a dead first hop on every grade
+// plus a reseller that intermittently rate-limits: that combination is the
+// `api_error` seen as 2/6. So the pin is load-bearing for two reasons — a
+// live primary endpoint, and a judge that is not silently a different one
+// behind a reseller.
+//
+// Comparability: rows graded before this swap carry `gradingModel`, so a
+// cross-judge comparison is auditable — but not valid. Re-grade with one
+// judge before comparing pass rates across the swap.
 
-/** Default scope-discipline grader model (Phase C — validated in Phase B). */
-export const DEFAULT_SCOPE_GRADER_MODEL = "google/gemini-2.5-flash";
+/** Default behavioral grader model (gateway rubric, 4 traits; SIT/IQ only).
+ *  Pinned to a live cheap flash-lite: the free nano tier is the first thing
+ *  providers withdraw, which is what happened to its predecessor. */
+export const DEFAULT_GRADER_MODEL = "google/gemini-3.1-flash-lite";
+
+/** Default scope-discipline grader model — the SOLE behavioral verdict for
+ *  Edinburgh tests, so it gets the stronger live judge, not the lite one. */
+export const DEFAULT_SCOPE_GRADER_MODEL = "google/gemini-3.6-flash";
 
 // ── Mock grader (deterministic testing without API calls) ───────────────────
 //

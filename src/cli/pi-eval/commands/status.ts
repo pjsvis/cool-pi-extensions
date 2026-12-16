@@ -43,6 +43,7 @@ function statusLine(s: EvalSuiteResult): string {
       : `${RED}✗${RESET}`;
   let line = `${icon} ${s.modelId}: ${s.summary.passed}/${s.summary.total} passed (${pct}%)`;
   if (s.summary.na && s.summary.na > 0) line += ` ${DIM}◐${s.summary.na} n/a${RESET}`;
+  if (s.summary.unmeasured && s.summary.unmeasured > 0) line += ` ${YELLOW}?${s.summary.unmeasured} unmeasured${RESET}`;
   if (s.summary.criticalFailures > 0) line += ` ${RED}⛔${s.summary.criticalFailures}${RESET}`;
   return line;
 }
@@ -124,7 +125,13 @@ export const statusCommand = defineCommand({
     "latest-only": {
       type: "boolean",
       alias: "l",
-      description: "Show only the latest run per model (default: aggregate all runs)",
+      description: "Superseded: latest run is now the default. Kept for compatibility.",
+      default: false,
+    },
+    "all-runs": {
+      type: "boolean",
+      description: "Aggregate EVERY logged run for a model, across judges. Reports a blended " +
+        "figure that names no instrument — opt in deliberately.",
       default: false,
     },
   },
@@ -145,7 +152,11 @@ export const statusCommand = defineCommand({
         console.log(`${DIM}No cached results for ${args.model}.${RESET}`);
         return;
       }
-      if (args["latest-only"]) results = filterLatestRun(results);
+      // Latest run is the default: pooling across runs blends different judges
+      // (2.5-flash / lite / 3.6-flash) and different fixtures into one pass rate
+      // that cannot be attributed to anything (debrief 015).
+      if (!args["all-runs"]) results = filterLatestRun(results);
+      else console.log(`${YELLOW}⚠ aggregating all ${results.length} logged rows for this model across judges${RESET}`);
       const suite = buildSuiteResult(args.model, args.fixture, fixtureVersion, results);
       console.log(detailedStatus(suite));
     } else {
@@ -163,7 +174,9 @@ export const statusCommand = defineCommand({
       }
       console.log(`${DIM}Eval Status:${RESET}\n`);
       for (const [modelId, results] of byModel) {
-        const filtered = args["latest-only"] ? filterLatestRun(results) : results;
+        if (args["all-runs"] && results.length > 6)
+          console.log(`${YELLOW}⚠ ${modelId}: blending ${results.length} rows across judges${RESET}`);
+        const filtered = args["all-runs"] ? results : filterLatestRun(results);
         const suite = buildSuiteResult(modelId, args.fixture, fixtureVersion, filtered);
         console.log(statusLine(suite));
       }

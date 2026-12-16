@@ -86,6 +86,13 @@ export function getRunResults(runId: string, config?: EvalConfig): TestResult[] 
 
 // ── Suite result construction (for status display) ──────────────────────────
 
+/** Grading statuses that mean the JUDGE failed, not the model. Exported so
+ *  every consumer excludes the same set — the defect that let a delisted grader
+ *  read as a model failure (debrief 015). */
+export function isGraderSideStatus(status: string | undefined): boolean {
+  return status === "api_error" || status === "parse_error" || status === "empty";
+}
+
 /** Build an EvalSuiteResult from cached results for a model + fixture version. */
 export function buildSuiteResult(
   modelId: string,
@@ -104,6 +111,13 @@ export function buildSuiteResult(
       !r.passed &&
       r.deterministicResults.some((a) => a.severity === "critical" && !a.passed && a.applicable !== false),
   ).length;
+  // Legacy rows (pre-`verdict`) recorded a judge outage as a plain failure:
+  // `gradingStatus: api_error | parse_error | empty` with `passed: false`. They
+  // were never model failures. `skipped` is deliberately NOT in this set — the
+  // timeout path writes `skipped` + `verdict: "fail"`, which is a real model
+  // failure and must keep counting.
+  const unmeasured = results.filter((r) => isGraderSideStatus(r.gradingStatus) && r.verdict !== "n/a").length;
+  const scorableEx = scorable - unmeasured;
   return {
     modelId,
     suiteName,
@@ -113,10 +127,11 @@ export function buildSuiteResult(
     summary: {
       total: results.length,
       passed,
-      failed: results.length - passed - na,
+      failed: results.length - passed - na - unmeasured,
       na,
+      unmeasured,
       criticalFailures,
-      passRate: scorable > 0 ? passed / scorable : 0,
+      passRate: scorableEx > 0 ? passed / scorableEx : 0,
     },
   };
 }

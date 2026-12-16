@@ -193,6 +193,8 @@ Post-implementation reflections. Capture what worked, what didn't, what to try n
 
 **[debriefs/014-regex-to-grader-migration.md](debriefs/014-regex-to-grader-migration.md)** — The scope-discipline "must ask" assertion was a `regex_match` — a closed list
 
+**[debriefs/015-grader-pins-and-unmeasured-verdicts.md](debriefs/015-grader-pins-and-unmeasured-verdicts.md)** — A model comparison (DeepSeek `v4.1-flash-1214` vs the daily driver `-1017`)
+
 
 ## Decisions
 Recorded architectural decisions with context, rationale, and consequences.
@@ -361,6 +363,8 @@ Structured reference material.
 
 **[docs/2026-10-10-pi-theme-mdbold-mditalic-issue-draft.md](docs/2026-10-10-pi-theme-mdbold-mditalic-issue-draft.md)** — > Draft for submission to [`earendil-works/pi`](https://github.com/earendil-works/pi). Reviewed against pi 1.1.0 (release install, macOS 26…
 
+**[docs/2026-11-22-system-prompt-add-ins.md](docs/2026-11-22-system-prompt-add-ins.md)** — * Probe the envelope before stepping: At the start of every `new-up` session, run lightweight, non-destructive probes in `tmp/` to verify l…
+
 **[docs/NVIDIA-Quietly-Released-an-AI-Model-That-Could-Make-You-Money-by-Code-Coup-Coding-Nexus-Jun,-2026-Medium-2026-06-10.md](docs/NVIDIA-Quietly-Released-an-AI-Model-That-Could-Make-You-Money-by-Code-Coup-Coding-Nexus-Jun,-2026-Medium-2026-06-10.md)** — *Generated with [markdown-printer](https://github.com/levz0r/markdown-printer) (v1.2.0) by [Lev Gelfenbuim](https://lev.engineer)*
 
 **[docs/apfel-help.md](docs/apfel-help.md)** — apfel v1.9.0 — Apple Intelligence from the command line
@@ -392,6 +396,8 @@ Structured reference material.
 **[docs/model-eval-bankruptcy.md](docs/model-eval-bankruptcy.md)** — or: Attack of the Hollow Models
 
 **[docs/model-eval-q2-2026.md](docs/model-eval-q2-2026.md)** — Every model in this report was evaluated under identical conditions. Each received the Edinburgh Protocol as its active system prompt — the…
+
+**[docs/new/2026-11-25-fahd-mizra-evals.md](docs/new/2026-11-25-fahd-mizra-evals.md)** — Fahd Mirza is quietly leveling up from "fastest local-install reviewer on YouTube" [2.1.1, 2.1.5] to someone designing genuinely useful adv…
 
 **[docs/on-literary-adaptation.md](docs/on-literary-adaptation.md)** — *A conversation about why some books can't be filmed, and the ones that almost got away with it.*
 

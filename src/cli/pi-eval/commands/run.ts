@@ -24,9 +24,12 @@ import {
   DEFAULT_SCOPE_GRADER_MODEL,
   combineVerdicts,
   buildProtocolBase,
+  checkGradersServed,
+  graderWarning,
   logResult,
   logRunMetadata,
   OPENROUTER_KEY,
+  isGraderSideStatus,
   type TestResult,
   type RunMetadata,
   type EvalFixture,
@@ -70,11 +73,11 @@ export const runCommand = defineCommand({
     },
     grader: {
       type: "string",
-      description: "Grader model for behavioral compliance (default: nvidia/nemotron-3-nano-30b-a3b:free)",
+      description: "Grader model for behavioral compliance (default: DEFAULT_GRADER_MODEL in lib/grading.ts)",
     },
     "scope-grader": {
       type: "string",
-      description: "Scope-discipline grader model (grader is the sole verdict for Edinburgh tests; default: google/gemini-2.5-flash)",
+      description: "Scope-discipline grader model (grader is the sole verdict for Edinburgh tests; default: DEFAULT_SCOPE_GRADER_MODEL in lib/grading.ts)",
     },
     timeout: {
       type: "string",
@@ -116,8 +119,20 @@ export const runCommand = defineCommand({
     // Response logging is always on (Phase A — was gated by EVAL_LOG_RESPONSES).
     // The env var is retained as an opt-out for memory-constrained runs.
     const logResponses = process.env["EVAL_LOG_RESPONSES"] !== "0";
-    const effectiveGrader = args.grader || process.env["GRADER_MODEL"] || DEFAULT_GRADER_MODEL;
-    const effectiveScopeGrader = args["scope-grader"] || args.grader || process.env["GRADER_MODEL"] || DEFAULT_SCOPE_GRADER_MODEL;
+    // Precedence: flag > env > config file > pinned constant. `config.graderModel`
+    // was read by loadConfig but consumed by nothing, so setting it did nothing
+    // (debrief 015). It binds now.
+    const effectiveGrader =
+      args.grader || process.env["GRADER_MODEL"] || config.graderModel || DEFAULT_GRADER_MODEL;
+    const effectiveScopeGrader =
+      args["scope-grader"] || args.grader || process.env["GRADER_MODEL"] ||
+      config.graderModel || DEFAULT_SCOPE_GRADER_MODEL;
+
+    // Name a retired grader before spending a token on it (debrief 015).
+    // Warn-only: a reseller endpoint may legitimately serve the slug.
+    const graderHealth = await checkGradersServed([effectiveScopeGrader, effectiveGrader]);
+    const graderWarn = graderWarning(graderHealth);
+    if (graderWarn) console.log(`\n${YELLOW}⚠ ${graderWarn}${RESET}\n`);
     const timeoutMs = args.timeout ? parseInt(args.timeout, 10) * 1000 : DEFAULT_TIMEOUT_MS;
     const provider = args.provider ?? "";
     const excludeSet = new Set<string>(
@@ -317,9 +332,19 @@ export const runCommand = defineCommand({
         //               the sole behavioral instrument; structural assertions
         //               (tool_execution_required) are ANDed.
         //   SIT/IQ    — combineVerdicts (grader tiebreaks mixed det verdicts).
+        // A grader that failed to respond (delisted model, API outage,
+        // unparseable output) measured nothing. Recording that as `fail`
+        // blames the model for the judge's absence — the instrument defect
+        // that read as a 2/6 score during the 2026-11-28 OpenRouter delisting.
+        // Use the same `n/a` verdict as a capability mismatch: not scorable.
+        const gradeUnavailable = !geminiGrade && isGraderSideStatus(gradingStatus);
+
         let verdict: TestResult["verdict"];
         let finalPass: boolean;
         if (structuralNA) {
+          verdict = "n/a";
+          finalPass = false;
+        } else if (gradeUnavailable) {
           verdict = "n/a";
           finalPass = false;
         } else if (edinburgh) {
@@ -334,6 +359,7 @@ export const runCommand = defineCommand({
           runId, modelId: model, testId: test.id, testName: test.name,
           traitTested: test.trait_tested, passed: finalPass, verdict,
           ...(structuralNA ? { naReason: "structural assertions not exercisable on this route (tools unsupported)" } : {}),
+          ...(gradeUnavailable ? { naReason: `grader did not report (gradingStatus: ${gradingStatus}) — not measured` } : {}),
           deterministicResults: assertionResults,
           geminiGrade: geminiGrade ?? undefined, gradingStatus, gradingModel,
           trajectory: {
